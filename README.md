@@ -20,16 +20,31 @@ that build the game are drawn and explained one by one.
 
 ## 1. How to run
 
+### Windows — easiest way (no manual setup)
+
+```bat
+git clone https://github.com/mohamedkh1234k-bit/TreasureIsland3D.git
+cd TreasureIsland3D
+setup.bat
+```
+
+`setup.bat` restores `freeglut.dll` (needed to open the game window),
+installs `PyOpenGL` + `numpy`, then starts the game. You only need
+Python 3.10+ installed — check **"Add python.exe to PATH"** during
+the Python install.
+
 ### Requirements
 
 - Python 3.10+
 - FreeGLUT (the window library):
   - **Ubuntu / Debian:** `sudo apt install freeglut3-dev`
-  - **Windows:** put `freeglut.dll` next to `main.py`
-    (or in the same folder as `python.exe`)
+  - **Windows:** `setup.bat` restores `freeglut.dll` next to `main.py`
+    automatically (or put it there yourself / next to `python.exe`)
   - **macOS:** `brew install freeglut`
 - Python packages: `pip install -r requirements.txt`
-  (`PyOpenGL`, `PyOpenGL_accelerate`, `numpy`, `Pillow`)
+  (`PyOpenGL`, `PyOpenGL_accelerate`, `numpy`, `Pillow`) — or
+  `pip install -r requirements-minimal.txt` (`PyOpenGL` + `numpy`
+  only, enough to play; use this on a low-disk PC)
 
 ### Run
 

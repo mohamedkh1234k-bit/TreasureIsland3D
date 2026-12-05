@@ -1,0 +1,9 @@
+# Minimal install to PLAY Treasure Island 3D on a low-disk Windows PC.
+# Verified 2026-12-05: PyOpenGL_accelerate is never imported anywhere in the
+# code (its build is what failed with "No space left on device" - it pulls
+# Cython + setuptools + numpy build deps), and Pillow is only used inside
+# save_screenshot() in main.py (--screenshot mode). numpy IS required
+# (transformations.py, projection.py, objects.py all use it).
+# Install with:  py -m pip install --no-cache-dir -r requirements-minimal.txt
+PyOpenGL>=3.1.7
+numpy>=1.24
